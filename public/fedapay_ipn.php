@@ -16,6 +16,7 @@ if (!defined('NOBROWSERNOTIF')) {
 require '../../../main.inc.php';
 require_once DOL_DOCUMENT_ROOT.'/core/lib/admin.lib.php';
 dol_include_once('/dolimomo/class/fedapay.class.php');
+dol_include_once('/dolimomo/lib/dolimomo.lib.php');
 
 global $db, $conf;
 
@@ -65,7 +66,7 @@ if (strpos($eventName, 'transaction.') !== 0 || $transactionId === '') {
 }
 
 $isLive = $live ? 1 : 0;
-$sql = 'SELECT rowid, amount, currency FROM '.MAIN_DB_PREFIX.'dolimomo_payment';
+$sql = 'SELECT rowid, fk_facture, fk_soc, amount, currency FROM '.MAIN_DB_PREFIX.'dolimomo_payment';
 $sql .= ' WHERE entity = '.((int) $conf->entity).' AND is_live = '.$isLive;
 $sql .= ' AND transaction_id = \''.$db->escape($transactionId).'\'';
 $resql = $db->query($sql);
@@ -82,12 +83,7 @@ if ($transaction === false) {
 	exit('Transaction verification unavailable');
 }
 
-$transactionCurrency = '';
-if (isset($transaction['currency']['iso'])) {
-	$transactionCurrency = strtoupper((string) $transaction['currency']['iso']);
-} elseif (isset($transaction['currency'])) {
-	$transactionCurrency = strtoupper((string) $transaction['currency']);
-}
+$transactionCurrency = $fedapay->getTransactionCurrency($transaction, $payment->currency);
 $transactionStatus = isset($transaction['status']) ? strtolower((string) $transaction['status']) : '';
 if ((float) ($transaction['amount'] ?? 0) !== (float) $payment->amount || $transactionCurrency !== strtoupper($payment->currency)) {
 	dol_syslog('DoliMoMo rejected FedaPay transaction amount/currency mismatch for '.$transactionId, LOG_ERR);
@@ -107,6 +103,15 @@ if (!$db->query($sql)) {
 	dol_syslog('DoliMoMo failed to update FedaPay transaction '.$transactionId.': '.$db->lasterror(), LOG_ERR);
 	http_response_code(500);
 	exit('Unable to persist event');
+}
+
+if ($transactionStatus === 'approved') {
+	$error = dolimomoRecordPayment($db, $payment, $transactionId);
+	if ($error !== '') {
+		dol_syslog('DoliMoMo could not record FedaPay transaction '.$transactionId.': '.$error, LOG_ERR);
+		http_response_code(500); // FedaPay will send the event again
+		exit('Unable to record payment');
+	}
 }
 
 http_response_code(200);

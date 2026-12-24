@@ -129,6 +129,31 @@ class DoliMoMoFedaPay
 	}
 
 	/**
+	 * Read the currency of a transaction.
+	 * Some FedaPay responses only carry currency_id: the currency stored at creation is then used.
+	 *
+	 * @param array $transaction Transaction data from FedaPay
+	 * @param string $storedCurrency Currency saved when the transaction was created
+	 * @return string ISO code, or empty string if unknown
+	 */
+	public function getTransactionCurrency($transaction, $storedCurrency)
+	{
+		foreach (array(
+			$transaction['currency']['iso'] ?? null,
+			$transaction['currency']['code'] ?? null,
+			$transaction['currency_iso'] ?? null,
+			$transaction['currency_code'] ?? null,
+			$transaction['currency'] ?? null,
+		) as $candidate) {
+			if (is_string($candidate) && $candidate !== '') {
+				return strtoupper($candidate);
+			}
+		}
+
+		return empty($transaction['currency_id']) ? '' : strtoupper($storedCurrency);
+	}
+
+	/**
 	 * Verify a FedaPay webhook signature with the official timestamp.payload HMAC format.
 	 *
 	 * @param string $payload Raw request body

@@ -571,28 +571,11 @@ class ActionsDoliMoMo extends CommonHookActions
 			return -1;
 		}
 
-		$transactionCurrency = '';
-		if (isset($transaction['currency']['iso'])) {
-			$transactionCurrency = strtoupper((string) $transaction['currency']['iso']);
-		} elseif (isset($transaction['currency']['code'])) {
-			$transactionCurrency = strtoupper((string) $transaction['currency']['code']);
-		} elseif (isset($transaction['currency_iso'])) {
-			$transactionCurrency = strtoupper((string) $transaction['currency_iso']);
-		} elseif (isset($transaction['currency_code'])) {
-			$transactionCurrency = strtoupper((string) $transaction['currency_code']);
-		} elseif (isset($transaction['currency'])) {
-			if (is_scalar($transaction['currency'])) {
-				$transactionCurrency = strtoupper((string) $transaction['currency']);
-			}
-		}
+		$transactionCurrency = $fedapay->getTransactionCurrency($transaction, $payment->currency);
 		$transactionStatus = isset($transaction['status']) ? strtolower((string) $transaction['status']) : '';
 		$approved = ($transactionStatus === 'approved');
 		$amountMatches = isset($transaction['amount']) && is_numeric($transaction['amount'])
 			&& abs((float) $transaction['amount'] - (float) $payment->amount) < 0.00001;
-		if ($transactionCurrency === '' && !empty($transaction['currency_id'])) {
-			$transactionCurrency = strtoupper((string) $payment->currency);
-			dol_syslog('DoliMoMo FedaPay transaction '.$transactionId.' response only has currency_id; using the currency stored at transaction creation: '.$transactionCurrency, LOG_DEBUG);
-		}
 		$currencyMatches = $transactionCurrency === strtoupper($payment->currency);
 		if (!$approved || !$amountMatches || !$currencyMatches) {
 			dol_syslog('DoliMoMo FedaPay return rejected transaction '.$transactionId
@@ -603,6 +586,14 @@ class ActionsDoliMoMo extends CommonHookActions
 				.' expected_currency='.$payment->currency, LOG_ERR);
 			$this->results['ispaymentok'] = false;
 			$this->error = 'FedaPay transaction is not approved or does not match the invoice payment';
+			return 0;
+		}
+
+		// Same lock as the webhook, kept until the end of the request, while Dolibarr records the payment
+		dol_include_once('/dolimomo/lib/dolimomo.lib.php');
+		if (!dolimomoLockTransaction($db, $transactionId) || dolimomoIsRecorded($db, $transactionId) !== 0) {
+			$this->results['ispaymentok'] = false;
+			$this->error = 'This FedaPay payment is already recorded or being recorded';
 			return 0;
 		}
 
