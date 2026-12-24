@@ -1,0 +1,62 @@
+# Translation file
+
+#
+# Generic
+#
+
+# Module label 'ModuleDoliMoMoName'
+ModuleDoliMoMoName = DoliMoMo
+# Module description 'ModuleDoliMoMoDesc'
+ModuleDoliMoMoDesc = DoliMoMo description
+
+#
+# Admin page
+#
+DoliMoMoSetup = DoliMoMo setup
+Settings = Settings
+DoliMoMoSetupPage = DoliMoMo setup page
+NewSection=New section
+DOLIMOMO_FEDAPAY_LIVE = Use FedaPay in production
+DOLIMOMO_FEDAPAY_TEST_KEY = FedaPay secret API key (sandbox)
+DOLIMOMO_FEDAPAY_TEST_WEBHOOK_KEY = FedaPay webhook signing key (sandbox)
+DOLIMOMO_FEDAPAY_LIVE_KEY = FedaPay secret API key (production)
+DOLIMOMO_FEDAPAY_LIVE_WEBHOOK_KEY = FedaPay webhook signing key (production)
+DOLIMOMO_FEDAPAY_DEFAULT_CURRENCY = Default currency
+DOLIMOMO_BANK_ACCOUNT_FOR_PAYMENTS = Bank account for FedaPay payments
+DoliMoMoPayWithFedaPay = Pay with FedaPay
+DoliMoMoInvoicePaymentOnly = This payment method is available for invoices only.
+DoliMoMoInvoiceNotFound = Invoice not found.
+DoliMoMoInvoiceNotPayable = This invoice is not validated or has already been paid.
+DoliMoMoInvalidPaymentAmount = The requested amount is invalid or exceeds the invoice balance.
+DoliMoMoCallbackUrlMissing = The payment return URL is missing.
+DoliMoMoUnableToSaveTransaction = Unable to save the FedaPay transaction.
+DoliMoMoFedaPayKeyMissing = The FedaPay API key for the selected environment is not configured.
+DoliMoMoFedaPayUnsupportedCurrency = Currency %s is not supported by the current FedaPay configuration.
+DoliMoMoFedaPayMissingInvoiceData = Invoice or third-party data is incomplete.
+DoliMoMoFedaPayInvalidAmount = FedaPay requires a positive whole-unit amount for this currency.
+DoliMoMoFedaPayBadTransactionResponse = FedaPay transaction creation response has no transaction ID.
+DoliMoMoFedaPayBadCheckoutResponse = FedaPay did not return a valid HTTPS checkout URL.
+DoliMoMoInvoicePayment = Payment for invoice %s
+DoliMoMoOneTimePaymentNotice = FedaPay does not store a reusable payment method. Each invoice must be paid separately.
+DoliMoMoPayInvoiceWithFedaPay = Pay invoice %s (%s) with FedaPay
+DoliMoMoNoOpenInvoiceForFedaPay = There are no unpaid invoices available. Future invoices can be paid individually with FedaPay.
+
+
+#
+# About page
+#
+About = About
+DoliMoMoAbout = About DoliMoMo
+DoliMoMoAboutPage = DoliMoMo about page
+
+#
+# Sample page
+#
+DoliMoMoArea = Home DoliMoMo
+MyPageName = My page name
+
+#
+# Sample widget
+#
+MyWidget = My widget
+MyWidgetDescription = My widget description

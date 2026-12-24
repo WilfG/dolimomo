@@ -1,0 +1,61 @@
+# Translation file
+
+#
+# Generic
+#
+
+# Module label 'ModuleDoliMoMoName'
+ModuleDoliMoMoName = DoliMoMo
+# Module description 'ModuleDoliMoMoDesc'
+ModuleDoliMoMoDesc = DoliMoMo description
+
+#
+# Admin page
+#
+DoliMoMoSetup = Configuration DoliMoMo
+Settings = Settings
+DoliMoMoSetupPage = DoliMoMo setup page
+DOLIMOMO_FEDAPAY_LIVE = Utiliser FedaPay en production
+DOLIMOMO_FEDAPAY_TEST_KEY = Clé API secrète FedaPay (sandbox)
+DOLIMOMO_FEDAPAY_TEST_WEBHOOK_KEY = Clé de signature webhook FedaPay (sandbox)
+DOLIMOMO_FEDAPAY_LIVE_KEY = Clé API secrète FedaPay (production)
+DOLIMOMO_FEDAPAY_LIVE_WEBHOOK_KEY = Clé de signature webhook FedaPay (production)
+DOLIMOMO_FEDAPAY_DEFAULT_CURRENCY = Devise par défaut
+DOLIMOMO_BANK_ACCOUNT_FOR_PAYMENTS = Compte bancaire pour les paiements FedaPay
+DoliMoMoPayWithFedaPay = Payer avec FedaPay
+DoliMoMoInvoicePaymentOnly = Ce moyen de paiement est disponible uniquement pour les factures.
+DoliMoMoInvoiceNotFound = Facture introuvable.
+DoliMoMoInvoiceNotPayable = Cette facture n'est pas validée ou est déjà réglée.
+DoliMoMoInvalidPaymentAmount = Le montant demandé est invalide ou supérieur au solde de la facture.
+DoliMoMoCallbackUrlMissing = L'URL de retour du paiement est manquante.
+DoliMoMoUnableToSaveTransaction = Impossible d'enregistrer la transaction FedaPay.
+DoliMoMoFedaPayKeyMissing = La clé API FedaPay correspondant à l'environnement choisi n'est pas configurée.
+DoliMoMoFedaPayUnsupportedCurrency = La devise %s n'est pas prise en charge par la configuration FedaPay actuelle.
+DoliMoMoFedaPayMissingInvoiceData = Les données de facture ou du tiers sont incomplètes.
+DoliMoMoFedaPayInvalidAmount = FedaPay exige un montant positif exprimé en unité entière pour cette devise.
+DoliMoMoFedaPayBadTransactionResponse = La réponse de création FedaPay ne contient pas d'identifiant de transaction.
+DoliMoMoFedaPayBadCheckoutResponse = FedaPay n'a pas retourné une URL de paiement HTTPS valide.
+DoliMoMoInvoicePayment = Paiement de la facture %s
+DoliMoMoOneTimePaymentNotice = FedaPay ne conserve pas de moyen de paiement réutilisable. Chaque facture doit être réglée séparément.
+DoliMoMoPayInvoiceWithFedaPay = Payer la facture %s (%s) avec FedaPay
+DoliMoMoNoOpenInvoiceForFedaPay = Aucune facture impayée n'est disponible. Les prochaines factures pourront être réglées individuellement avec FedaPay.
+
+
+#
+# About page
+#
+About = About
+DoliMoMoAbout = About DoliMoMo
+DoliMoMoAboutPage = DoliMoMo about page
+
+#
+# Sample page
+#
+DoliMoMoArea = Home DoliMoMo
+MyPageName = My page name
+
+#
+# Sample widget
+#
+MyWidget = My widget
+MyWidgetDescription = My widget description
